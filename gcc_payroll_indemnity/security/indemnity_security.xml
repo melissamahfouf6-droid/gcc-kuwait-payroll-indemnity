@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="gcc_indemnity_accrual_company_rule" model="ir.rule">
+        <field name="name">Indemnity runs are limited to the active companies</field>
+        <field name="model_id" ref="model_gcc_indemnity_accrual"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="gcc_indemnity_accrual_employee_rule" model="ir.rule">
+        <field name="name">Employees read their own indemnity runs</field>
+        <field name="model_id" ref="model_gcc_indemnity_accrual"/>
+        <field name="domain_force">[('employee_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('base.group_user'))]"/>
+        <field name="perm_read" eval="True"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="gcc_indemnity_accrual_hr_rule" model="ir.rule">
+        <field name="name">HR officers and managers read company indemnity runs</field>
+        <field name="model_id" ref="model_gcc_indemnity_accrual"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('hr.group_hr_user'))]"/>
+    </record>
+
+    <record id="gcc_indemnity_policy_company_rule" model="ir.rule">
+        <field name="name">Indemnity policies are limited to the active companies</field>
+        <field name="model_id" ref="model_gcc_indemnity_policy"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="gcc_indemnity_tier_company_rule" model="ir.rule">
+        <field name="name">Indemnity tiers are limited to the active companies</field>
+        <field name="model_id" ref="model_gcc_indemnity_tier"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="gcc_indemnity_band_company_rule" model="ir.rule">
+        <field name="name">Resignation bands are limited to the active companies</field>
+        <field name="model_id" ref="model_gcc_indemnity_resignation_band"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_gcc_indemnity_policy_manager,gcc.indemnity.policy.manager,model_gcc_indemnity_policy,hr.group_hr_manager,1,1,1,1
+access_gcc_indemnity_policy_officer,gcc.indemnity.policy.officer,model_gcc_indemnity_policy,hr.group_hr_user,1,0,0,0
+access_gcc_indemnity_tier_manager,gcc.indemnity.tier.manager,model_gcc_indemnity_tier,hr.group_hr_manager,1,1,1,1
+access_gcc_indemnity_tier_officer,gcc.indemnity.tier.officer,model_gcc_indemnity_tier,hr.group_hr_user,1,0,0,0
+access_gcc_indemnity_band_manager,gcc.indemnity.resignation.band.manager,model_gcc_indemnity_resignation_band,hr.group_hr_manager,1,1,1,1
+access_gcc_indemnity_band_officer,gcc.indemnity.resignation.band.officer,model_gcc_indemnity_resignation_band,hr.group_hr_user,1,0,0,0
+access_gcc_indemnity_accrual_manager,gcc.indemnity.accrual.manager,model_gcc_indemnity_accrual,hr.group_hr_manager,1,1,1,1
+access_gcc_indemnity_accrual_officer,gcc.indemnity.accrual.officer,model_gcc_indemnity_accrual,hr.group_hr_user,1,0,0,0
+access_gcc_indemnity_accrual_employee,gcc.indemnity.accrual.employee,model_gcc_indemnity_accrual,base.group_user,1,0,0,0
+access_gcc_indemnity_accrual_wizard_manager,gcc.indemnity.accrual.wizard.manager,model_gcc_indemnity_accrual_wizard,hr.group_hr_manager,1,1,1,1
+access_gcc_indemnity_settlement_wizard_manager,gcc.indemnity.settlement.wizard.manager,model_gcc_indemnity_settlement_wizard,hr.group_hr_manager,1,1,1,1
+access_gcc_wps_export_wizard_manager,gcc.wps.export.wizard.manager,model_gcc_wps_export_wizard,hr.group_hr_manager,1,1,1,1

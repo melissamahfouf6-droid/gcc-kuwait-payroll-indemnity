@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gcc_indemnity_accrual_list" model="ir.ui.view">
+        <field name="name">gcc.indemnity.accrual.list</field>
+        <field name="model">gcc.indemnity.accrual</field>
+        <field name="arch" type="xml">
+            <list create="false" delete="false">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="kind"/>
+                <field name="separation_type"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="entitled_amount"/>
+                <field name="expense_amount"/>
+                <field name="payout_amount"/>
+                <field name="state" widget="badge"
+                    decoration-success="state == 'posted'"
+                    decoration-muted="state == 'cancelled'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_gcc_indemnity_accrual_form" model="ir.ui.view">
+        <field name="name">gcc.indemnity.accrual.form</field>
+        <field name="model">gcc.indemnity.accrual</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false">
+                <header>
+                    <button name="action_post" type="object" string="Post" class="btn-primary"
+                        invisible="state != 'draft'" groups="hr.group_hr_manager"/>
+                    <button name="action_cancel" type="object" string="Cancel and reverse"
+                        invisible="state != 'posted'" groups="hr.group_hr_manager"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,posted,cancelled"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_move" type="object" class="oe_stat_button" icon="fa-book"
+                            groups="account.group_account_invoice" invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Journal Entry</span>
+                            </div>
+                        </button>
+                    </div>
+                    <field name="move_id" invisible="1" groups="account.group_account_invoice"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="employee_id"/>
+                            <field name="version_id"/>
+                            <field name="kind"/>
+                            <field name="separation_type"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                            <field name="currency_id"/>
+                            <field name="policy_id"/>
+                            <field name="cap_applied"/>
+                        </group>
+                    </group>
+                    <group string="Calculation">
+                        <group>
+                            <field name="service_days"/>
+                            <field name="completed_years"/>
+                            <field name="extra_days"/>
+                            <field name="monthly_remuneration"/>
+                        </group>
+                        <group>
+                            <field name="gross_amount"/>
+                            <field name="factor_numerator"/>
+                            <field name="factor_denominator"/>
+                            <field name="entitled_amount"/>
+                            <field name="book_provision"/>
+                            <field name="expense_amount"/>
+                            <field name="payout_amount"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Audit breakdown" name="breakdown">
+                            <field name="calculation_breakdown" nolabel="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_gcc_indemnity_accrual_search" model="ir.ui.view">
+        <field name="name">gcc.indemnity.accrual.search</field>
+        <field name="model">gcc.indemnity.accrual</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <filter name="posted" string="Posted" domain="[('state', '=', 'posted')]"/>
+                <filter name="monthly" string="Monthly" domain="[('kind', '=', 'monthly')]"/>
+                <filter name="settlement" string="Settlement" domain="[('kind', '=', 'settlement')]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_gcc_indemnity_accrual" model="ir.actions.act_window">
+        <field name="name">Indemnity Runs</field>
+        <field name="res_model">gcc.indemnity.accrual</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_posted': 1}</field>
+    </record>
+</odoo>

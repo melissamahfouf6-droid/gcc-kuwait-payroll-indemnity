@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gcc_indemnity_accrual_wizard" model="ir.ui.view">
+        <field name="name">gcc.indemnity.accrual.wizard.form</field>
+        <field name="model">gcc.indemnity.accrual.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                </group>
+                <footer>
+                    <button name="action_accrue" type="object" string="Post accruals" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gcc_indemnity_accrual_wizard" model="ir.actions.act_window">
+        <field name="name">Accrue Indemnity</field>
+        <field name="res_model">gcc.indemnity.accrual.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

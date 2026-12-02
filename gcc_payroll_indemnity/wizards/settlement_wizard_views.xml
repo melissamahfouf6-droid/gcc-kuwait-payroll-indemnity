@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gcc_indemnity_settlement_wizard" model="ir.ui.view">
+        <field name="name">gcc.indemnity.settlement.wizard.form</field>
+        <field name="model">gcc.indemnity.settlement.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="employee_id"/>
+                    <field name="departure_date"/>
+                    <field name="separation_type"/>
+                </group>
+                <footer>
+                    <button name="action_settle" type="object" string="Post settlement" class="btn-primary"/>
+                    <button string="Discard" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gcc_indemnity_settlement_wizard" model="ir.actions.act_window">
+        <field name="name">Settle Indemnity</field>
+        <field name="res_model">gcc.indemnity.settlement.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

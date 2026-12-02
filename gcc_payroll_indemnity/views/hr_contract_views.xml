@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_gcc_indemnity" model="ir.ui.view">
+        <field name="name">hr.employee.form.gcc.indemnity</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='payroll_information']/group[@name='payroll_group']" position="inside">
+                <group string="GCC Salary and Indemnity" name="gcc_indemnity">
+                    <field name="gcc_salary_currency_id" options="{'no_create': True}"/>
+                    <field name="gcc_basic_salary"/>
+                    <field name="gcc_housing_allowance"/>
+                    <field name="gcc_transport_allowance"/>
+                    <field name="gcc_other_deductions"/>
+                    <field name="gcc_monthly_remuneration"/>
+                    <field name="gcc_net_pay"/>
+                    <field name="gcc_accrual_start_date"/>
+                    <field name="gcc_indemnity_eligible"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_contract_template_form_gcc_indemnity" model="ir.ui.view">
+        <field name="name">hr.version.form.gcc.indemnity</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="hr.hr_contract_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='information']/group[@name='salary_info']" position="inside">
+                <group string="GCC Salary and Indemnity" name="gcc_indemnity">
+                    <field name="gcc_salary_currency_id" options="{'no_create': True}"/>
+                    <field name="gcc_basic_salary"/>
+                    <field name="gcc_housing_allowance"/>
+                    <field name="gcc_transport_allowance"/>
+                    <field name="gcc_other_deductions"/>
+                    <field name="gcc_monthly_remuneration"/>
+                    <field name="gcc_net_pay"/>
+                    <field name="gcc_accrual_start_date"/>
+                    <field name="gcc_indemnity_eligible"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

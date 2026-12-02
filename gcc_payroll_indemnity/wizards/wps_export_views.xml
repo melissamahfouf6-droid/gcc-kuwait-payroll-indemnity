@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_gcc_wps_export_wizard" model="ir.ui.view">
+        <field name="name">gcc.wps.export.wizard.form</field>
+        <field name="model">gcc.wps.export.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="company_id" groups="base.group_multi_company"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="employee_ids" widget="many2many_tags"/>
+                    <field name="file_name" invisible="1"/>
+                    <field name="file_data" filename="file_name" invisible="not file_data"/>
+                </group>
+                <footer>
+                    <button name="action_export" type="object" string="Generate CSV" class="btn-primary"/>
+                    <button string="Close" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_gcc_wps_export_wizard" model="ir.actions.act_window">
+        <field name="name">WPS Salary Summary</field>
+        <field name="res_model">gcc.wps.export.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

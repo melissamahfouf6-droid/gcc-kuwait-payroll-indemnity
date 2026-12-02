@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_gcc_indemnity_root"
+        name="End of Service"
+        parent="hr.menu_hr_root"
+        sequence="46"
+        groups="hr.group_hr_user"/>
+    <menuitem id="menu_gcc_indemnity_accrual"
+        name="Indemnity Runs"
+        parent="menu_gcc_indemnity_root"
+        action="action_gcc_indemnity_accrual"
+        sequence="10"
+        groups="hr.group_hr_user"/>
+    <menuitem id="menu_gcc_indemnity_accrue"
+        name="Accrue Month"
+        parent="menu_gcc_indemnity_root"
+        action="action_gcc_indemnity_accrual_wizard"
+        sequence="20"
+        groups="hr.group_hr_manager"/>
+    <menuitem id="menu_gcc_indemnity_settle"
+        name="Settle Indemnity"
+        parent="menu_gcc_indemnity_root"
+        action="action_gcc_indemnity_settlement_wizard"
+        sequence="30"
+        groups="hr.group_hr_manager"/>
+    <menuitem id="menu_gcc_wps_export"
+        name="WPS Salary Summary"
+        parent="menu_gcc_indemnity_root"
+        action="action_gcc_wps_export_wizard"
+        sequence="40"
+        groups="hr.group_hr_manager"/>
+    <menuitem id="menu_gcc_indemnity_policy"
+        name="Indemnity Policies"
+        parent="hr.menu_human_resources_configuration"
+        action="action_gcc_indemnity_policy"
+        sequence="40"
+        groups="hr.group_hr_manager"/>
+</odoo>
