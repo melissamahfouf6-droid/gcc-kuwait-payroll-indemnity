@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_fx_lock" model="ir.ui.view">
+        <field name="name">sale.order.form.fx.lock</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <group string="FX Rate Lock" name="fx_rate_lock">
+                    <group>
+                        <field name="fx_company_currency_id" invisible="1"/>
+                        <field name="fx_transaction_currency_id" options="{'no_create': True}"/>
+                        <field name="fx_lock_rate"/>
+                        <field name="fx_rate_locked"/>
+                    </group>
+                    <group>
+                        <field name="fx_transaction_amount"/>
+                        <field name="fx_company_amount"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

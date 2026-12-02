@@ -24,7 +24,7 @@ services:
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - ./:/mnt/extra-addons
       - gcc-data:/var/lib/odoo
-    command: ["odoo", "-d", "gcc", "-i", "gcc_payroll_indemnity", "--without-demo=all"]
+    command: ["odoo", "-d", "gcc", "-i", "gcc_payroll_indemnity,multi_currency_fx_lock", "--without-demo=all"]
 
   odoo-test:
     image: odoo:19.0
@@ -35,7 +35,7 @@ services:
     volumes:
       - ./odoo.conf:/etc/odoo/odoo.conf:ro
       - ./:/mnt/extra-addons
-    command: ["odoo", "-d", "gcc_test", "-i", "gcc_payroll_indemnity", "--test-enable", "--test-tags", "/gcc_payroll_indemnity", "--stop-after-init", "--without-demo=all", "--http-port=8073"]
+    command: ["odoo", "-d", "gcc_test", "-i", "gcc_payroll_indemnity,multi_currency_fx_lock", "--test-enable", "--test-tags", "/gcc_payroll_indemnity,/multi_currency_fx_lock", "--stop-after-init", "--without-demo=all", "--http-port=8073"]
 
 volumes:
   gcc-db:
